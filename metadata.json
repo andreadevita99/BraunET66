@@ -1,0 +1,6 @@
+{
+  "name": "Braun ET66",
+  "description": "Simulatore online fedele e interattivo della storica calcolatrice Braun ET66 disegnata da Dieter Rams e Dietrich Lubs nel 1987.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

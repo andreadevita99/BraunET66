@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Braun ET66 Hardware Realism Utilities */
+.et66-chassis {
+  background:
+    radial-gradient(120% 80% at 18% 0%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(180deg, #323230 0%, #242422 2.2%, #20201f 48%, #1a1a19 95%, #121211 100%);
+  box-shadow:
+    /* Top molded rim specular highlight */
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.24),
+    inset 0 5px 10px rgba(255, 255, 255, 0.05),
+    /* Side molded rim subtle highlights */
+    inset 2.5px 0 3px rgba(255, 255, 255, 0.09),
+    inset -2.5px 0 3px rgba(255, 255, 255, 0.05),
+    /* Bottom rounded edge shadow */
+    inset 0 -5px 8px rgba(0, 0, 0, 0.72),
+    /* Crisp contact & studio drop shadows */
+    0 2px 4px rgba(0, 0, 0, 0.28),
+    0 12px 24px -6px rgba(0, 0, 0, 0.3),
+    0 32px 58px -12px rgba(0, 0, 0, 0.34);
+}
+
+.dark .et66-chassis {
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.24),
+    inset 0 5px 10px rgba(255, 255, 255, 0.05),
+    inset 2.5px 0 3px rgba(255, 255, 255, 0.09),
+    inset -2.5px 0 3px rgba(255, 255, 255, 0.05),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 16px 36px -6px rgba(0, 0, 0, 0.65),
+    0 40px 72px -12px rgba(0, 0, 0, 0.75);
+}
+
+/* Fine matte ABS plastic grain overlay */
+.et66-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  mix-blend-mode: overlay;
+  opacity: 0.36;
+}
+
+/* Recessed mitered bezel around the LCD */
+.et66-lcd-bezel {
+  background: linear-gradient(180deg, #111110 0%, #242422 50%, #383835 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Metallic grey-silver inner LCD surround */
+.et66-lcd-surround {
+  background: linear-gradient(180deg, #91938c 0%, #9b9d96 32%, #8e9089 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.55),
+    inset 2px 0 2px rgba(0, 0, 0, 0.25),
+    inset -2px 0 2px rgba(0, 0, 0, 0.25),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.22);
+}
+
+/* Reflective monochrome LCD panel */
+.et66-lcd-glass {
+  background: linear-gradient(
+    180deg,
+    #b2b4a8 0%,
+    #c1c3b6 24%,
+    #c6c8bb 68%,
+    #b9bbb0 100%
+  );
+  box-shadow:
+    inset 0 2px 4px rgba(38, 40, 34, 0.42),
+    inset 2px 0 4px rgba(38, 40, 34, 0.24),
+    inset -2px 0 4px rgba(38, 40, 34, 0.22),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.35),
+    0 0 0 0.75px rgba(42, 44, 38, 0.45);
+}
+
+/* Subtle glass sweep reflection */
+.et66-lcd-sheen {
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+}
+
+/* Circular recessed socket for convex buttons */
+.et66-key-well {
+  background: radial-gradient(circle at 50% 52%, #060606 58%, #151514 88%, #2a2a28 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.92),
+    0 1px 0.75px rgba(255, 255, 255, 0.09);
+}
+
+/* Base convex tactile key transition */
+.et66-key {
+  position: relative;
+  border-radius: 9999px;
+  transform: translateY(0) scale(1);
+  transition: transform 85ms cubic-bezier(0.16, 1, 0.3, 1), filter 85ms ease, box-shadow 85ms ease;
+  user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.et66-key:active,
+.et66-key[data-pressed='true'] {
+  transform: translateY(1.5px) scale(0.955);
+  filter: brightness(0.92);
+}
+
+/* Specular upper-left convex highlight matching the studio reference photo */
+.et66-key::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background:
+    radial-gradient(56% 42% at 28% 20%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.16) 44%, rgba(255, 255, 255, 0) 76%),
+    radial-gradient(70% 50% at 50% 96%, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 72%);
+  pointer-events: none;
+  transition: opacity 85ms ease;
+}
+
+.et66-key:active::before,
+.et66-key[data-pressed='true']::before {
+  opacity: 0.7;
+}
+
+/* Digit keys: glossy jet black */
+.et66-key-black {
+  background: radial-gradient(circle at 36% 28%, #343432 0%, #161615 44%, #070707 84%, #020202 100%);
+  box-shadow:
+    0 2.5px 4px rgba(0, 0, 0, 0.85),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.88),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.24);
+  color: #f4f3ef;
+}
+.et66-key-black::before {
+  background:
+    radial-gradient(52% 40% at 27% 19%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.14) 44%, rgba(255, 255, 255, 0) 74%),
+    radial-gradient(75% 45% at 50% 98%, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+/* Row 1 memory & sign keys: dark olive/forest green */
+.et66-key-green {
+  background: radial-gradient(circle at 34% 26%, #4a5e4e 0%, #2a3b2e 42%, #18231b 82%, #101712 100%);
+  box-shadow:
+    0 2.5px 4px rgba(0, 0, 0, 0.82),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.78),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.28);
+  color: #f4f3ef;
+}
+
+/* Operators, functions, CE/C & decimal keys: warm dark espresso brown */
+.et66-key-brown {
+  background: radial-gradient(circle at 34% 26%, #684c38 0%, #432d1f 42%, #281910 82%, #190f0a 100%);
+  box-shadow:
+    0 2.5px 4px rgba(0, 0, 0, 0.84),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.82),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.25);
+  color: #f4f3ef;
+}
+
+/* Equals key: iconic warm ochre/mustard yellow */
+.et66-key-yellow {
+  background: radial-gradient(circle at 34% 24%, #f5c86b 0%, #e1a235 42%, #b9791a 82%, #8e590e 100%);
+  box-shadow:
+    0 2.5px 4px rgba(0, 0, 0, 0.78),
+    inset 0 -2px 3px rgba(102, 58, 6, 0.65),
+    inset 0 1px 1.5px rgba(255, 245, 215, 0.55);
+  color: #1f1b14;
+}
+.et66-key-yellow::before {
+  background:
+    radial-gradient(54% 40% at 28% 19%, rgba(255, 250, 232, 0.62) 0%, rgba(255, 244, 210, 0.18) 46%, rgba(255, 255, 255, 0) 76%),
+    radial-gradient(70% 45% at 50% 96%, rgba(80, 42, 4, 0.38) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+/* Small power ON button: glossy emerald/forest green */
+.et66-power-on {
+  background: radial-gradient(circle at 32% 24%, #82b582 0%, #3a7040 40%, #1d3f22 82%, #102614 100%);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.82),
+    inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.68),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Small power OFF button: glossy vermilion red-orange */
+.et66-power-off {
+  background: radial-gradient(circle at 32% 24%, #ff9373 0%, #ef3b20 40%, #b01e0b 82%, #761105 100%);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.82),
+    inset 0 -1.5px 2.5px rgba(70, 8, 2, 0.68),
+    inset 0 1px 1px rgba(255, 235, 225, 0.55);
+}
+
+.et66-key:active,
+.et66-key[data-pressed='true'] {
+  box-shadow:
+    0 0.5px 1.5px rgba(0, 0, 0, 0.9),
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.55);
+}
+
+.et66-key:focus-visible {
+  outline: 2px solid #e1a235;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .et66-key,
+  .et66-key::before {
+    transition: none;
+  }
+}
